@@ -1,0 +1,21 @@
+# Credentials - DO NOT push
+creds.txt
+
+# Node modules
+node_modules/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# VS Code
+.vscode/
+
+# Deploy scripts
+deploy.bat
+deploy.js
+find_surge.js
+
+# Video files
+*.mpeg
+*.mp4

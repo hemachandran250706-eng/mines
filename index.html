@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>For Janani ❤️ | A Special Surprise</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background Particle Canvas -->
+    <canvas id="particleCanvas"></canvas>
+    
+    <!-- Ambient Glow Orbs -->
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+    <div class="glow-orb orb-3"></div>
+
+    <!-- Floating Audio Player Bar -->
+    <div class="music-player-container" id="musicPlayer">
+        <div class="music-disc-wrap">
+            <div class="music-disc" id="musicDisc">
+                <i class="fa-solid fa-compact-disc"></i>
+            </div>
+        </div>
+        <div class="music-info">
+            <div class="music-title" id="musicTitle">Our Song 🎵</div>
+            <div class="music-status" id="musicStatus">Click play to start the music</div>
+        </div>
+        <div class="music-controls">
+            <button class="music-btn" id="playPauseBtn" title="Play/Pause">
+                <i class="fa-solid fa-play" id="playIcon"></i>
+            </button>
+        </div>
+        <audio id="bgAudio" loop>
+            <source src="mines.mpeg" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <!-- Main Container -->
+    <main class="app-container">
+        <!-- STEP 0: Landing / Entrance Section -->
+        <section class="card-step active" id="step0">
+            <div class="glass-card hero-card">
+                <div class="badge-tag"><i class="fa-solid fa-sparkles"></i> Created Just For You</div>
+                <h1 class="hero-title">Hey <span class="highlight-name">Janani</span> <span class="heart-pulse">❤️</span></h1>
+                <p class="hero-subtitle">I built this little digital universe to bring a big smile to your face today.</p>
+                
+                <div class="hero-decoration">
+                    <div class="envelope-wrapper" id="startEnvelope">
+                        <div class="envelope">
+                            <i class="fa-solid fa-envelope-open-text envelope-icon"></i>
+                        </div>
+                        <span class="envelope-hint">Tap to unlock your surprise ✨</span>
+                    </div>
+                </div>
+                
+                <button class="btn btn-primary" id="btnStart">
+                    Begin Your Surprise <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- STEP 1: Pickup Lines Carousel Deck -->
+        <section class="card-step" id="step1">
+            <div class="glass-card">
+                <div class="badge-tag"><i class="fa-solid fa-heart"></i> Pickup Line Deck</div>
+                <h2 class="step-title">6 Things I Thought You Should Know, Janani...</h2>
+                <p class="step-desc">Swipe or click through these special cards written for you.</p>
+                
+                <!-- Pickup Line Cards Slider -->
+                <div class="pickup-card-container">
+                    <div class="pickup-card" id="pickupCard">
+                        <div class="card-count" id="cardCounter">1 / 6</div>
+                        <div class="card-quote-icon"><i class="fa-solid fa-quote-left"></i></div>
+                        <p class="card-text" id="cardContent">Loading sweet thoughts...</p>
+                        <div class="card-actions">
+                            <button class="icon-btn" id="btnLikeCard" title="Send Love"><i class="fa-solid fa-heart"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="slider-controls">
+                    <button class="btn btn-secondary btn-sm" id="btnPrevCard"><i class="fa-solid fa-chevron-left"></i> Prev</button>
+                    <div class="dot-indicators" id="dotsContainer"></div>
+                    <button class="btn btn-secondary btn-sm" id="btnNextCard">Next <i class="fa-solid fa-chevron-right"></i></button>
+                </div>
+
+                <button class="btn btn-primary mt-4" id="btnToStep2">
+                    Continue to Mini Quiz <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- STEP 2: Fun Quiz for Janani -->
+        <section class="card-step" id="step2">
+            <div class="glass-card">
+                <div class="badge-tag"><i class="fa-solid fa-puzzle-piece"></i> Quick Quiz</div>
+                <h2 class="step-title">A Quick Quiz For Janani 🤔</h2>
+                <p class="step-desc">Answer honestly!</p>
+
+                <div class="quiz-box" id="quizBox">
+                    <div class="quiz-question-counter" id="quizCounter">Question 1 of 3</div>
+                    <h3 class="quiz-question" id="quizQuestion">Loading question...</h3>
+                    <div class="quiz-options" id="quizOptions"></div>
+                    <div class="quiz-feedback" id="quizFeedback"></div>
+                </div>
+
+                <button class="btn btn-primary mt-4 hidden" id="btnToStep3">
+                    Next Challenge <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- STEP 3: Playful Evasive Game -->
+        <section class="card-step" id="step3">
+            <div class="glass-card evasive-card">
+                <div class="badge-tag"><i class="fa-solid fa-face-smile-wink"></i> Mandatory Agreement</div>
+                <h2 class="step-title">Important Question, Janani! 💖</h2>
+                <p class="step-desc">Do you promise to smile throughout the rest of your day?</p>
+
+                <div class="evasive-buttons-wrapper">
+                    <button class="btn btn-primary btn-lg" id="btnYesPromise">
+                        Yes, I Promise! 😊
+                    </button>
+                    <button class="btn btn-outline evasive-btn" id="btnNoPromise">
+                        No way 😜
+                    </button>
+                </div>
+                <p class="evasive-hint" id="evasiveHint">Try clicking 'No' if you dare...</p>
+            </div>
+        </section>
+
+        <!-- STEP 4: The Grand Final Reveal Question -->
+        <section class="card-step" id="step4">
+            <div class="glass-card final-card">
+                <div class="badge-tag highlight"><i class="fa-solid fa-crown"></i> The Ultimate Question</div>
+                <h2 class="step-title cursive-title">Janani, what am I to you... and what are we?</h2>
+                <p class="step-desc">Choose the answer closest to your heart ❤️</p>
+
+                <div class="choices-container">
+                    <button class="choice-card choice-friend" data-choice="friend">
+                        <div class="choice-icon"><i class="fa-solid fa-user-group"></i></div>
+                        <div class="choice-title">Friend</div>
+                        <div class="choice-sub">A cherished, irreplaceable companion</div>
+                    </button>
+
+                    <button class="choice-card choice-lover" data-choice="lover">
+                        <div class="choice-icon"><i class="fa-solid fa-heart-pulse"></i></div>
+                        <div class="choice-title">Lover</div>
+                        <div class="choice-sub">The one who holds your heart</div>
+                    </button>
+
+                    <button class="choice-card choice-soulmate" data-choice="soulmate">
+                        <div class="choice-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                        <div class="choice-title">...Something Even More Than That</div>
+                        <div class="choice-sub">Soulmate, home & forever ✨</div>
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Reveal Modal / Result Card -->
+    <div class="reveal-modal" id="revealModal">
+        <div class="reveal-content glass-card">
+            <button class="close-modal" id="btnCloseModal"><i class="fa-solid fa-xmark"></i></button>
+            <div class="reveal-badge" id="revealBadge"><i class="fa-solid fa-heart"></i> Personalized Reveal</div>
+            <h2 class="reveal-title cursive-title" id="revealTitle">For Janani</h2>
+            <div class="reveal-body" id="revealMessage">
+                <!-- Message injected dynamically -->
+            </div>
+            <div class="reveal-footer">
+                <button class="btn btn-primary" id="btnRestart">Replay Surprise <i class="fa-solid fa-rotate-right"></i></button>
+                <button class="btn btn-secondary" id="btnShareLove"><i class="fa-solid fa-paper-plane"></i> Share Joy</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Instructions Banner / Toggle for User -->
+    <div class="host-instructions-bar">
+        <button class="host-toggle-btn" id="btnToggleHostInfo">
+            <i class="fa-solid fa-cloud-arrow-up"></i> Private Publishing Guide
+        </button>
+        <div class="host-info-panel hidden" id="hostInfoPanel">
+            <h4><i class="fa-solid fa-lock"></i> How to Publish Privately for Janani:</h4>
+            <ol>
+                <li><strong>Netlify Drop (Easiest, free & fast):</strong>
+                    Go to <code>app.netlify.com/drop</code>, drag this project folder into the window. It instantly generates a private unlisted link like <code>https://something-random-123.netlify.app</code>!
+                </li>
+                <li><strong>GitHub Pages:</strong>
+                    Push code to a private or public GitHub repo, go to <em>Settings &rarr; Pages</em>, set source to <code>main branch / root</code>.
+                </li>
+            </ol>
+            <p class="small-text"><i class="fa-solid fa-shield-halved"></i> Note: This site already includes <code>noindex, nofollow</code> meta tags so search engines will never show it publicly.</p>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
